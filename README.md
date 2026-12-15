@@ -12,13 +12,26 @@ Tài liệu đầu ra: One-Pager, Pitch Deck, Product Catalog, Datasheet, Soluti
 Không bịa số liệu, ROI, SLA, chứng chỉ, tên khách hàng: thiếu thì gắn `[TBD]`.
 
 ## Cài đặt
+
+Yêu cầu: **Python 3.8+** (chỉ dùng thư viện chuẩn cho các script kiểm duyệt).
+
+### Cách 1: Cài nhanh qua `skills` CLI (khuyên dùng)
+Hỗ trợ Claude Code, Cursor, Codex, Gemini CLI và các coding agent tương thích chuẩn Agent Skills:
+
 ```bash
-./install.sh claude-user              # Claude Code, mọi dự án
-./install.sh claude-project <dự_án>   # Claude Code, một dự án
-./install.sh cursor <dự_án>           # Cursor
-./install.sh agents-md <dự_án>        # Codex, Gemini CLI và agent đọc AGENTS.md
+npx skills add dongocquy/code-to-gtm-docs
 ```
-Cần Python 3 (chỉ thư viện chuẩn). Adapter Cursor và `agents-md` chưa được kiểm thử trên agent thật.
+
+### Cách 2: Cài thủ công từ mã nguồn
+```bash
+git clone https://github.com/dongocquy/code-to-gtm-docs.git
+cd code-to-gtm-docs
+
+./install.sh claude-user                     # Claude Code (toàn cục: ~/.claude/skills)
+./install.sh claude-project /path/to/app     # Claude Code (riêng một dự án)
+./install.sh cursor /path/to/app             # Cursor (.cursor/skills + rule .mdc)
+./install.sh agents-md /path/to/app          # Codex, Gemini CLI (.agents/skills + AGENTS.md)
+```
 
 ## Sử dụng
 Trong repo sản phẩm, nói với agent: *"Dùng skill code-to-gtm-docs, khởi tạo `.gtm-docs/` và quét repo."* Các câu lệnh mẫu: `code-to-gtm-docs/references/prompts.md`.

@@ -1,17 +1,29 @@
 #!/usr/bin/env bash
 # Cài skill code-to-gtm-docs lên các coding agent.
-# Dùng: ./install.sh <target> [thư_mục_dự_án]
-#   claude-user      -> ~/.claude/skills/code-to-gtm-docs          (Claude Code, mọi dự án)
-#   claude-project   -> <dự án>/.claude/skills/code-to-gtm-docs    (Claude Code, một dự án)
-#   cursor           -> <dự án>/.cursor/rules/ + skill folder      (Cursor)
-#   agents-md        -> <dự án>/.agents/skills/... + mục trong AGENTS.md (Codex, Gemini CLI qua AGENTS.md, agent khác)
+# Dùng: ./install.sh <target> [/path/to/app]
+#   claude-user      -> ~/.claude/skills/code-to-gtm-docs                      (Claude Code, toàn cục)
+#   claude-project   -> /path/to/app/.claude/skills/code-to-gtm-docs          (Claude Code, một dự án)
+#   cursor           -> /path/to/app/.cursor/skills/ + .cursor/rules/         (Cursor)
+#   agents-md        -> /path/to/app/.agents/skills/ + mục trong AGENTS.md    (Codex, Gemini CLI, agent khác)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SRC="$HERE/code-to-gtm-docs"
 NAME="code-to-gtm-docs"
 target="${1:-}"
-proj="${2:-$PWD}"
+proj="${2:-}"
+
+require_proj() {
+  if [[ -z "$proj" ]]; then
+    echo "Lỗi: cần truyền đường dẫn thư mục dự án. Ví dụ: ./install.sh $target /path/to/app" >&2
+    exit 1
+  fi
+  if [[ ! -d "$proj" ]]; then
+    echo "Lỗi: không tìm thấy thư mục dự án '$proj'" >&2
+    exit 1
+  fi
+  proj="$(cd "$proj" && pwd)"
+}
 
 copy_skill() { # $1 = đích
   mkdir -p "$1"
@@ -26,8 +38,10 @@ case "$target" in
   claude-user)
     copy_skill "$HOME/.claude/skills" ;;
   claude-project)
+    require_proj
     copy_skill "$proj/.claude/skills" ;;
   cursor)
+    require_proj
     copy_skill "$proj/.cursor/skills"
     mkdir -p "$proj/.cursor/rules"
     cat > "$proj/.cursor/rules/$NAME.mdc" <<EOF
@@ -39,6 +53,7 @@ $POINTER tại .cursor/skills/$NAME/SKILL.md (đọc các file trong references/
 EOF
     echo "đã tạo .cursor/rules/$NAME.mdc" ;;
   agents-md)
+    require_proj
     copy_skill "$proj/.agents/skills"
     f="$proj/AGENTS.md"
     if ! grep -q "$NAME" "$f" 2>/dev/null; then
