@@ -14,10 +14,17 @@
 ## Thứ tự phụ thuộc
 `04` → `01` → `03` → `02` → `06` → `05`. `05` dùng `04` làm nguồn kỹ thuật. Nếu `04` đang `stale`, cập nhật `04` trước.
 
+## Câu hỏi Gap Gate chung cho mọi tài liệu (hỏi một lần, lưu `STATE.md`)
+1. Mục đích: gửi khách ngoài / trình nội bộ / Preview cho early adopter. [Hard]
+2. Mô hình bán đã phát hành: SaaS, Product, hay cả hai? Mô hình nào chỉ là roadmap? [Hard]
+3. Luồng cốt lõi nào chưa `released` (từ kho tri thức)? Có đồng ý viết dạng Preview không? [Hard]
+4. Đối tượng đọc chính, để chọn mức thuật ngữ (Luật 10). [Hard]
+
 ## Thành phần bắt buộc & phân loại thiếu hụt (Gap Gate)
 
 ### 01_one_pager
-- Định vị 1 câu [Soft]
+- Tên sản phẩm + giải nghĩa 1 câu bằng ngôn ngữ thường (không viết tắt không giải thích) [Soft]
+- Định vị 1 câu, dưới 25 từ, lợi ích trước cơ chế [Soft]
 - 3–4 nỗi đau [Soft: suy từ module; cần xác nhận ICP]
 - 4–6 lợi ích FAB [Soft]
 - Bằng chứng tin cậy: số liệu/khách/chứng chỉ [Hard, nếu không có → bỏ khối hoặc `[TBD]`]

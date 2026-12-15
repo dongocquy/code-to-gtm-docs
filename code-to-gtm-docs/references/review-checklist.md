@@ -17,7 +17,15 @@ Kết luận: PASS | PASS có điều kiện | FAIL
 4. Sửa bản nháp theo từng phát hiện, chạy lại lint, review lại các dòng đã sửa.
 
 ## Checklist soi
-- [ ] Mọi tính năng có trong kho với trạng thái `released` (không phải roadmap/beta/flag tắt)
+- [ ] Mọi tính năng có trong kho với mức `released` (không phải roadmap/beta/flag tắt/implemented-only)
+- [ ] **Phụ thuộc chưa nối:** với mỗi lời hứa, truy ngược thành phần cần có (xác thực, mã hóa nối vào đường ghi, API…). Thành phần nào chưa `wired/released` thì nhãn `VƯỢT`
+- [ ] Cam kết bảo mật nêu rõ lớp bảo vệ, chặn hay phát hiện, ai vẫn vượt được ("không sửa được" là lời hứa tuyệt đối cần soi)
+- [ ] Từ vựng phù hợp đối tượng: không có tên kỹ thuật nội bộ trong tài liệu cho lãnh đạo
+- [ ] Tên sản phẩm được giải nghĩa ở dòng đầu; định vị ngắn, lợi ích trước
+- [ ] `sales_model` chỉ gồm mô hình đã released; roadmap chỉ xuất hiện khi người dùng xác nhận
+- [ ] "Bằng chứng" không lẫn kiểm thử nội bộ với bằng chứng khách hàng
+- [ ] Mỗi `[ref]` về `01_business_context.md` trỏ tới mục `confirmed` (không phải `suggested`/`tbd`)
+- [ ] `readiness` đúng: còn `[TBD]` thì `internal-draft`
 - [ ] Tính năng có điều kiện (cấu hình, gói, license) được nói rõ điều kiện
 - [ ] Số liệu (%, thời gian, số lượng, CCU) có trong kho với điều kiện đo; ví dụ minh họa được ghi rõ là minh họa
 - [ ] Không có ROI/tiết kiệm/"giảm X%" tự nghĩ ra

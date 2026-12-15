@@ -26,6 +26,18 @@ Chỉ viết điều đúng với mô hình đang nói. Code chỉ chứng minh 
 6. Không so sánh đối thủ nếu người dùng chưa cung cấp và xác nhận thông tin.
 7. Ngôn ngữ phù hợp với người đọc: CEO (kết quả kinh doanh, rủi ro), CIO/IT (kiến trúc, bảo mật, vận hành), Procurement (giá, điều khoản, SLA, tuân thủ).
 
+## Từ vựng theo đối tượng (Luật 10)
+| Đối tượng | Dùng | Tránh |
+|---|---|---|
+| CEO, lãnh đạo, DPO | kết quả nghiệp vụ, rủi ro, thời hạn, trách nhiệm | RLS, enum, tên DB/phiên bản, docker, tên bảng, UPDATE/DELETE, fail-closed |
+| CIO, IT | kiến trúc, bảo mật, vận hành, tích hợp, yêu cầu hạ tầng | slogan |
+| Procurement | giá, điều khoản, SLA, tuân thủ | thuật ngữ kỹ thuật không giải thích |
+
+Ví dụ dịch: "RLS fail-closed" → "mỗi tổ chức chỉ thấy dữ liệu của mình, kể cả khi ứng dụng lỗi"; "append-only + hash chain" → "nhật ký không bị sửa lặng lẽ, mọi can thiệp bị phát hiện".
+
+## Cam kết bảo mật: nêu lớp bảo vệ
+Câu hứa như "log không sửa được", "dữ liệu không lưu plaintext" phải kèm lớp và điều kiện (tầng ứng dụng hay DB, chặn hay phát hiện, ai vẫn vượt được, đã nối vào luồng thật chưa). Mẫu: "Ứng dụng không thể sửa hoặc xóa nhật ký; nếu ai đó can thiệp trực tiếp vào cơ sở dữ liệu, chuỗi băm làm lộ việc đó." Không chứng minh được thì chỉ mô tả cơ chế.
+
 ## Giọng Việt tự nhiên
 Nếu skill `viet-nhu-nguoi` có sẵn, dùng sau khi nội dung đã chốt để bớt giọng dịch/AI; không đổi thuật ngữ trong glossary và không làm mất thẻ `[TBD]`.
 

@@ -77,6 +77,7 @@ Với mỗi mục trong bản đồ đã duyệt, viết `02`, `03`, `04`, `modu
 - Phân biệt **năng lực kỹ thuật** (code hỗ trợ mã hóa AES-256) với **chứng chỉ/tuân thủ** (ISO 27001, SOC2): chứng chỉ không bao giờ suy ra từ code, luôn thuộc `01_business_context.md`.
 - Số liệu hiệu năng chỉ nhận từ kết quả test thực có trong repo (`tests/k6/`, benchmark), kèm điều kiện đo. Không có thì `[TBD]`.
 - Không chép bí mật: không giá trị trong `.env`, token, hostname/IP nội bộ, tên khách hàng trong fixtures/seed. Chỉ ghi tên biến.
+- Mỗi tính năng gắn mức `maturity`: `implemented` / `wired` / `released` (xem Luật 1.6). Kiểm tra tính năng có thực sự được gọi từ luồng người dùng (route đã đăng ký, UI/API đã nối, config mặc định) chứ không chỉ có mã. Ghi các phụ thuộc chưa nối vào mục "Giới hạn hiện tại".
 - Mỗi module có bảng FAB, vai trò người dùng, luồng chính, giới hạn hiện tại.
 
 **DỪNG — Checkpoint 2.** Tech Lead/PM rà soát kho tri thức 5–10 phút, gạch tính năng cũ/chưa xong. Ghi kết quả vào `STATE.md`.
@@ -88,7 +89,7 @@ Thứ tự khuyến nghị (theo phụ thuộc): `04_datasheet` → `01_one_page
 Với mỗi tài liệu, theo đúng 7 bước:
 
 1. **Nạp** đúng file nguồn trong `mapping-rules.md` (không nạp thừa, không đọc lại code).
-2. **Gap Gate** (Luật 3): đối chiếu danh sách thành phần bắt buộc với kho. Thiếu → **DỪNG**, hỏi theo 2 nhóm:
+2. **Gap Gate** (Luật 3 và 9): hỏi trước mục đích tài liệu (gửi ngoài / nội bộ / Preview) và đối tượng; nếu luồng cốt lõi chưa `released`, đề xuất nhãn Preview. Đối chiếu danh sách thành phần bắt buộc với kho. Thiếu → **DỪNG**, hỏi theo 2 nhóm:
    - *Soft Missing* (suy luận được từ code): tự đề xuất 1–2 phương án kèm căn cứ module/file, xin xác nhận.
    - *Hard Missing* (giá, CTA, SLA, case study, chứng chỉ, tên khách): hỏi thẳng, hoặc hỏi có muốn gắn `[TBD]`.
    Câu hỏi là danh sách đánh số, mỗi câu có đáp án mặc định để trả lời nhanh ("2: bỏ qua = TBD").
@@ -97,7 +98,7 @@ Với mỗi tài liệu, theo đúng 7 bước:
 5. **Lint:** `python3 <skill>/scripts/lint_outputs.py .gtm-docs`. Sửa mọi lỗi.
 5b. **Trau chuốt văn phong + khóa dữ kiện:** đọc `references/vendor/02-anti-ai-patterns.md` khi viết, sau đó chạy `python3 <skill>/scripts/polish_check.py .gtm-docs <file>.md`. Lỗi `INVENTED` (số/tên không có trong kho tri thức) phải sửa hoặc đưa vào kho qua Gap Gate; điểm giọng AI ≥ 15 thì viết lại câu. Khi trau chuốt không được đổi số, tên, phủ định, mức chắc chắn (`dự kiến` ≠ `đã`).
 6. **Red-Team (Pass 3):** đổi persona, đọc `review-checklist.md`, đối chiếu bản nháp với kho, ghi báo cáo `4_reviews/<tên>_review.md`, sửa bản nháp theo từng phát hiện.
-7. **Xuất bản sạch:** người dùng duyệt xong mới xóa thẻ `[ref]` (chạy `lint_outputs.py --publish`). `[TBD]` còn lại phải được liệt kê cho người dùng; tài liệu còn `[TBD]` ghi `status: draft`.
+7. **Xuất bản sạch:** người dùng duyệt xong mới xóa thẻ `[ref]` (chạy `lint_outputs.py --publish`). `[TBD]` còn lại phải được liệt kê cho người dùng; tài liệu còn `[TBD]` ghi `status: draft` và `readiness: internal-draft` ("chưa gửi ngoài được"). Chỉ đặt `readiness: sendable` khi không còn `[TBD]` và Red-Team PASS.
 
 Cập nhật `STATE.md` sau mỗi tài liệu.
 

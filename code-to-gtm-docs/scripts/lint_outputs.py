@@ -18,7 +18,20 @@ BANNED = [
     "world-class", "cutting-edge", "best-in-class", "seamless", "revolutionary",
     "state-of-the-art", "leading",
 ]
-ABSOLUTES = ["100%", "tuyệt đối", "không bao giờ", "tức thì", "real-time", "thời gian thực", "mọi lúc"]
+ABSOLUTES = [
+    "100%", "tuyệt đối", "không bao giờ", "tức thì", "real-time", "thời gian thực", "mọi lúc",
+    "không sửa được", "không thể sửa", "không thể bị", "không thể xóa", "không thể truy cập", "không ai",
+    "an toàn tuyệt đối", "chống mọi", "ngăn mọi", "luôn luôn", "toàn bộ dữ liệu",
+]
+# Thuật ngữ nội bộ: cảnh báo trong tài liệu cho CEO/lãnh đạo (one_pager, pitch_deck, catalog)
+JARGON = [
+    "rls", "fail-closed", "update/delete", "plaintext", "docker compose", "docker-compose", "postgres",
+    "redis", "kubernetes", "enum", "jwt", "middleware", "endpoint", "schema", "migration", "append-only",
+    "hash chain", "uuid", "sql", "orm", "stack trace",
+]
+JARGON_DOCS = {"01_one_pager", "02_pitch_deck", "03_product_catalog"}
+REPLACEMENT_CHAR = "\ufffd"
+TBD_EMPTY = re.compile(r"\[TBD:?\s*(?:[—–-]\s*[^\]]*)?\]")
 SECRET_PATTERNS = [
     (re.compile(r"AKIA[0-9A-Z]{16}"), "AWS access key"),
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key"),
@@ -77,17 +90,50 @@ def lint_output(path: Path, root: Path, publish: bool, kb_texts: str):
         err(rel, 1, "thiếu front matter (doc/status/built_from)")
     else:
         fm = text.split("---", 2)[1] if text.count("---") >= 2 else ""
-        for key in ("status:", "built_from:", "synced_commit:"):
+        for key in ("status:", "built_from:", "synced_commit:", "sales_model:", "audience:"):
             if key not in fm:
                 err(rel, 1, f"front matter thiếu {key}")
         if publish and re.search(r"status:\s*draft", fm):
             warn(rel, 1, "status vẫn là draft (còn TBD hoặc chưa duyệt?)")
     tbd_count = len(TBD.findall(text))
+    fm_text = text.split("---", 2)[1] if text.startswith("---") and text.count("---") >= 2 else ""
+    m_ready = re.search(r"readiness:\s*(\S+)", fm_text)
+    if not m_ready:
+        err(rel, 1, "front matter thiếu readiness: internal-draft | sendable")
+    elif tbd_count and m_ready.group(1) == "sendable":
+        err(rel, 1, f"readiness: sendable nhưng còn {tbd_count} thẻ [TBD], phải là internal-draft")
+    elif tbd_count and m_ready.group(1) == "internal-draft":
+        warn(rel, 1, "chưa gửi ngoài được: còn [TBD] (xem danh sách bên dưới)")
+    m_rev = re.search(r"reviewed:.*?(4_reviews/\S+\.md)", fm_text)
+    if m_rev and not (root / m_rev.group(1)).exists():
+        warn(rel, 1, f"reviewed trỏ tới file chưa có: {m_rev.group(1)}")
+    m_model = re.search(r"sales_model:\s*(\S+)", fm_text)
+    if m_model and m_model.group(1) == "Both" and "(Preview" not in fm_text and "maturity:" not in fm_text:
+        warn(rel, 1, "sales_model: Both — xác nhận cả hai mô hình đều released; nếu một mô hình là roadmap, ghi sales_model theo mô hình đã phát hành")
+    if "01_business_context.md" in text:
+        bc = root / "1_knowledge_base" / "01_business_context.md"
+        if bc.exists():
+            bct = bc.read_text(encoding="utf-8")
+            unconfirmed = len(re.findall(r"status:\s*(suggested|tbd)", bct))
+            if unconfirmed:
+                warn(rel, 0, f"output trích 01_business_context.md nhưng còn {unconfirmed} mục status suggested/tbd: kiểm tra mục được trích đã confirmed")
     in_code = False
     for i, line in enumerate(lines, 1):
         if line.strip().startswith("```"):
             in_code = not in_code
         low = line.lower()
+        if REPLACEMENT_CHAR in line:
+            err(rel, i, "ký tự lỗi mã hóa U+FFFD (�)")
+        if TBD_EMPTY.search(line):
+            err(rel, i, "thẻ [TBD] thiếu mô tả: dùng [TBD: cần gì — bộ phận]")
+        if path.stem in JARGON_DOCS:
+            for j in JARGON:
+                if re.search(r"(?<![a-z0-9])" + re.escape(j) + r"(?![a-z0-9])", low):
+                    warn(rel, i, f"thuật ngữ kỹ thuật '{j}' trong tài liệu cho lãnh đạo: dịch sang lợi ích hoặc chuyển sang datasheet")
+        for rf in re.findall(r"\[ref:\s*([^\]]+)\]", line):
+            tgt = rf.strip().split(":")[0].split("#")[0].strip()
+            if tgt.startswith("1_knowledge_base") and not (root / tgt).exists():
+                err(rel, i, f"[ref] trỏ tới file không tồn tại: {tgt}")
         for w in BANNED:
             if w in low:
                 err(rel, i, f"từ cấm '{w}'")

@@ -1,6 +1,7 @@
 # Mẫu file Kho tri thức (`.gtm-docs/1_knowledge_base/`)
 
-Chuẩn mỗi dòng sự thật: `- <nội dung> [ref: path:line] {verified|inferred|documented-only}`
+Chuẩn mỗi dòng sự thật: `- <nội dung> [ref: path:line] {verified|inferred|documented-only} <maturity: implemented|wired|released>`
+Ví dụ: `- Mã hóa trường SENSITIVE bằng AES-256-GCM [ref: src/crypto.ts:12] {verified} <implemented — chưa nối vào đường ghi, xem giới hạn>`
 
 ## Bảng điểm neo cần quét
 
@@ -45,7 +46,9 @@ last_synced_commit: <hash>
 ## Tech stack
 ## Mô hình triển khai hỗ trợ: SaaS [ref] / Product [ref] / Air-gapped [ref hoặc không]
 ## Danh sách module
-| # | Module | Thư mục | Vai trò người dùng chính | Trạng thái (released/beta/roadmap) |
+| # | Module | Thư mục | Vai trò người dùng chính | Mức hoàn thiện (implemented/wired/released) |
+
+Ghi thêm ngay dưới bảng: luồng cốt lõi nào chưa released (xác thực, API nghiệp vụ, UI chính…).
 ## Roadmap (chưa phát hành, KHÔNG dùng cho tài liệu đầu ra)
 ## Đã loại bỏ
 ```
@@ -81,7 +84,7 @@ Kiểu API (REST/GraphQL/gRPC), nhóm endpoint, xác thực API, webhook (sự k
 ## modules/mod_XX_<tên>.md
 ```markdown
 # Module: <Tên theo glossary>
-trạng thái: released | beta
+trạng thái: released | wired | implemented
 thư mục: <paths>
 ## Mục đích nghiệp vụ
 ## Vai trò người dùng (Admin / Manager / Staff…)
@@ -90,7 +93,7 @@ thư mục: <paths>
 - ... [ref: ...] {verified}
 ## Bảng FAB
 | Feature [ref] | Advantage | Benefit (kinh doanh) | Đo được bằng gì (hoặc [TBD]) |
-## Giới hạn hiện tại
+## Giới hạn hiện tại (kể cả phụ thuộc chưa nối: tính năng nào cần thành phần nào chưa released)
 ## Roadmap (nội bộ)
 ```
 Cột Benefit chỉ mô tả lợi ích logic từ tính năng. Không đưa con số tiết kiệm nếu không có bằng chứng.

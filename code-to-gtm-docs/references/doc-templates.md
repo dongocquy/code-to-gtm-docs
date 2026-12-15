@@ -5,7 +5,8 @@
 ---
 doc: 01_one_pager
 status: draft | reviewed | published | stale
-sales_model: SaaS | Product | Both
+readiness: internal-draft | sendable   # còn [TBD] thì bắt buộc internal-draft
+sales_model: SaaS | Product | Both    # chỉ mô hình đã released; mô hình roadmap không ghi ở đây
 audience: <đối tượng>
 language: vi
 built_from:
@@ -21,13 +22,15 @@ Trong bản nháp giữ `[ref: ...]` sau các câu có tính năng/thông số. 
 ---
 
 ## 01_one_pager (1–2 trang)
-1. Tiêu đề + định vị 1 câu
+0. Dòng đầu: tên sản phẩm là gì, bằng một câu thường (không dùng viết tắt chưa giải nghĩa). Chưa `released` luồng cốt lõi: thêm nhãn "Preview" ở tiêu đề.
+1. Tiêu đề + định vị 1 câu (dưới 25 từ, nêu lợi ích cho người đọc trước, cơ chế sau)
 2. **Problem:** 3–4 nỗi đau (gạch đầu dòng ngắn)
 3. **Agitate:** 1–2 câu hậu quả (không số liệu nếu không có nguồn)
 4. **Solve:** 4–6 lợi ích dạng FAB (mỗi lợi ích: câu lợi ích in đậm + 1 dòng cơ chế)
 5. Phù hợp với ai (ICP)
-6. Bằng chứng tin cậy (hoặc bỏ khối)
-7. Mô hình triển khai/gói (1 dòng mỗi mô hình)
+6. Bằng chứng, tách hai khối: **Bằng chứng khách hàng** (case study, số liệu triển khai thật, khách được phép nêu tên, chứng chỉ; nếu chưa có thì `[TBD]`) và **Bằng chứng kỹ thuật** (kết quả kiểm thử nội bộ, nói bằng ngôn ngữ nghiệp vụ, ghi rõ là kiểm thử nội bộ, không trình bày như bằng chứng khách hàng)
+6b. Phạm vi hiện tại (nếu Preview): đã có / chưa có, không dùng thuật ngữ nội bộ
+7. Mô hình triển khai/gói (1 dòng mỗi mô hình đã released; roadmap chỉ khi Luật 1.7 cho phép)
 8. CTA
 
 ## 02_pitch_deck (10–15 slide)

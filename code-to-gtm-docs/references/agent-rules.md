@@ -8,6 +8,8 @@ Copy nguyên file này vào `.gtm-docs/00_AGENT_RULES.md`. Đọc lại ở đ�
 3. Thứ tự tin cậy khi mâu thuẫn: **code đang chạy > test > config > README/docs**. README cũ không phải bằng chứng. Mâu thuẫn thì ghi cả hai và đánh dấu `[CONFLICT]` để người dùng giải quyết.
 4. Tính năng phải bật bằng cấu hình/license/gói thì ghi rõ điều kiện (`tùy chọn`, `chỉ gói Enterprise`).
 5. Xuất bản sạch: xóa `[ref]` chỉ sau khi người dùng duyệt (lint `--publish`).
+6. **Mức hoàn thiện (maturity).** Mỗi tính năng trong kho mang một mức: `implemented` (có code) → `wired` (nối end-to-end vào luồng người dùng thật) → `released` (đã phát hành). Tài liệu chỉ được khẳng định "sản phẩm làm được X" khi X là `released`. Tính năng chỉ `implemented` hoặc phụ thuộc thành phần chưa `wired` (ví dụ mã hóa chưa nối vào đường ghi, phân quyền chưa có xác thực) thì không được viết như năng lực đang dùng. Chỉ nêu ở mục "Preview/Đang phát triển" khi người dùng đồng ý.
+7. **Roadmap trong output.** Mặc định cấm. Ngoại lệ: người dùng xác nhận được nêu một mô hình/tính năng sắp tới; khi đó ghi là định hướng, không kèm ngày nếu ngày chưa `confirmed`, và `sales_model` ghi theo mô hình đã phát hành.
 
 ## Luật 2 — Chống bịa đặt
 1. Không tự tạo: số liệu hiệu năng (CCU, độ trễ, throughput), tỷ lệ ROI/tiết kiệm, SLA, chứng chỉ, bảng giá, tên/logo khách hàng, trích dẫn khách hàng, so sánh với đối thủ, số liệu thị trường.
@@ -15,6 +17,7 @@ Copy nguyên file này vào `.gtm-docs/00_AGENT_RULES.md`. Đọc lại ở đ�
 3. Năng lực kỹ thuật không bằng chứng nhận. "Hỗ trợ mã hóa AES-256" được; "đạt chuẩn ISO 27001" thì không, trừ khi có trong `01_business_context.md` với `status: confirmed`.
 4. Số liệu hiệu năng phải kèm điều kiện đo (cấu hình, dữ liệu, ngày, nguồn file). Thiếu điều kiện → `[TBD]`.
 5. Không dùng ví dụ minh họa có số liệu giả mà không ghi rõ "ví dụ minh họa, không phải số liệu thực".
+6. Cam kết bảo mật/toàn vẹn ("không sửa được", "không đọc được", "không lưu plaintext") phải nêu **lớp bảo vệ và điều kiện**: ở tầng ứng dụng hay tầng DB, chặn hay chỉ phát hiện, ai vẫn có thể vượt (owner/superuser/admin hạ tầng), đã nối vào luồng thật chưa. Không nêu được thì hạ thành mô tả cơ chế, bỏ lời hứa.
 
 ## Luật 3 — Interactive Gap Gate
 Trước khi viết bất kỳ file nào trong `3_outputs/`:
@@ -47,6 +50,14 @@ Trước khi viết bất kỳ file nào trong `3_outputs/`:
 
 ## Luật 7 — Nhất quán thuật ngữ
 Tên sản phẩm, module, gói, đơn vị tính phí lấy từ `05_glossary.md`. Một khái niệm một tên trong cả 6 tài liệu. Đổi tên thì sửa glossary trước, rồi quét các output.
+
+## Luật 9 — Mục đích và mức sẵn sàng của tài liệu
+1. Trước khi viết, hỏi (Gap Gate) mục đích: gửi khách ngoài, trình nội bộ, hay giới thiệu bản Preview cho early adopter/đối tác.
+2. Nếu luồng cốt lõi (xác thực, API nghiệp vụ, giao diện chính) chưa `released`: chỉ viết tài liệu dạng **Preview**, tiêu đề có nhãn "Preview" và mục "Phạm vi hiện tại" nêu rõ cái đã/chưa có; cân nhắc khuyên người dùng hoãn tài liệu gửi ngoài.
+3. Front matter có `readiness: internal-draft | sendable`. Còn `[TBD]` ở CTA, giá hoặc bằng chứng thì bắt buộc `internal-draft` và phải nói với người dùng "chưa gửi ngoài được" kèm danh sách TBD.
+
+## Luật 10 — Từ vựng theo đối tượng
+Tài liệu cho CEO/lãnh đạo/DPO (one-pager, deck, catalog) không dùng tên kỹ thuật nội bộ (RLS, enum, phiên bản DB, docker compose, UPDATE/DELETE…). Dịch sang kết quả nghiệp vụ; chi tiết kỹ thuật chuyển sang datasheet. Chỉ giữ thuật ngữ kỹ thuật nếu người đọc chính là CIO/IT.
 
 ## Luật 8 — Tách SaaS và Product
 Sản phẩm hỗ trợ cả hai: mọi tài liệu phải phân biệt rõ hai góc nhìn (xem `writing-guide.md`). Không đem SLA uptime của SaaS gán cho On-premise, không đem yêu cầu phần cứng On-premise vào gói SaaS.
