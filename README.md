@@ -33,7 +33,6 @@ code-to-gtm-docs/
     ├── lint_outputs.py   # cấu trúc, từ cấm, bí mật, [ref]
     ├── polish_check.py   # giọng AI, khung, khóa dữ kiện
     └── vendor/write-like-an-expert/
-docs/legacy/              # bản playbook gốc (tham khảo)
 ```
 
 ## Giấy phép
